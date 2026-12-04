@@ -14,7 +14,17 @@ Run modern compilers on your vintage Mac. No cross-compiling needed - these are 
 | **GCC** | 7.5.0 | gcc7-7.5.0-tiger-ppc32.tar.gz | gcc7-7.5.0-tiger-ppc.tar.gz |
 | **GCC** | 10.5.0 | - | gcc10-10.5.0-tiger-ppc.tar.gz |
 | **Python** | 3.7.17 | python3.7-tiger-ppc32.tar.gz | - |
-| **Perl** | 5.34.3 | perl5-5.34-tiger-ppc.tar.gz | - |
+| **Perl** | 5.34.3 | perl5-5.34-tiger-ppc.tar.gz (libraries only, see below) | - |
+| **OpenSSL 3.5 + Python 3.12** | 3.5.10 / 3.12.16 | build script: [`leopard-tls/`](leopard-tls/) | tested on G5 / Leopard |
+
+### New: modern HTTPS on Leopard (December 2026)
+
+Leopard's OpenSSL 0.9.7 and Python 2.5 can't talk to today's HTTPS servers, so
+`pip`, `curl` and anything that downloads stop working. [`leopard-tls/`](leopard-tls/)
+builds **OpenSSL 3.5.10 LTS** (with the PowerPC AltiVec assembly), **Python 3.12.16
+with pip**, and a current CA bundle in your home folder, with no `sudo`. Tested on a
+Power Mac G5 running 10.5.9: TLS 1.3, `pip install requests` from PyPI, OpenSSL and
+Python test suites pass. Prebuilt tarballs will follow.
 
 ## Why You Need This
 
@@ -32,27 +42,27 @@ These compilers let you build:
 
 ### GCC 7.5.0
 ```bash
-cd gcc7
-tar xzf gcc-7.5.0-ppc-tiger.tar.gz
-sudo mv gcc-7.5.0 /usr/local/
-export PATH=/usr/local/gcc-7.5.0/bin:$PATH
+cd /usr/local
+sudo tar xzf /path/to/gcc7/gcc7-7.5.0-tiger-ppc.tar.gz   # or ...-tiger-ppc32.tar.gz for G4
+export PATH=/usr/local/gcc7/7.5.0/bin:$PATH              # compilers are gcc-7 / g++-7
 ```
+See [`gcc7/README.md`](gcc7/README.md) for the one-time `libisl` step.
 
 ### GCC 10.5.0
 ```bash
-cd gcc10
-tar xzf gcc-10.5.0-ppc-leopard.tar.gz
-sudo mv gcc-10.5.0 /usr/local/
-export PATH=/usr/local/gcc-10.5.0/bin:$PATH
+cd /usr/local
+sudo tar xzf /path/to/gcc10/gcc10-10.5.0-tiger-ppc.tar.gz   # unpacks as gcc10-bootstrap/
+sudo mv gcc10-bootstrap gcc-10                             # it was built for /usr/local/gcc-10
+export PATH=/usr/local/gcc-10/bin:$PATH
 ```
 
 ### Perl 5.34.3
-```bash
-cd perl5
-tar xzf perl-5.34.3-ppc.tar.gz
-sudo mv perl-5.34.3 /usr/local/
-export PATH=/usr/local/perl-5.34.3/bin:$PATH
-```
+`perl5-5.34-tiger-ppc.tar.gz` contains Perl's **libraries only** (`lib/perl5/...`,
+including `libperl.dylib`), not the `perl` program itself, so on its own it does not
+give you a working Perl. Until a complete Perl 5.44 package is published here, build
+Perl 5.44 with [`leopard-tls/build_leopard_tls.sh`](leopard-tls/) (about 15 minutes
+on a G5) or follow [`perl5/README.md`](perl5/README.md) if you already have a 5.34
+interpreter.
 
 ## Verification
 
@@ -61,9 +71,9 @@ export PATH=/usr/local/perl-5.34.3/bin:$PATH
 gcc --version
 # gcc (GCC) 7.5.0 or 10.5.0
 
-# Check Perl version
-perl -v
-# This is perl 5, version 34, subversion 3
+# Check Python's TLS (after leopard-tls/)
+~/opt/python-3.12/bin/python3.12 -c "import ssl; print(ssl.OPENSSL_VERSION)"
+# OpenSSL 3.5.10 1 Dec 2026
 
 # Test C++17 features (GCC 7+)
 echo 'int main() { auto x = [](auto a) { return a; }; }' | gcc -std=c++17 -x c++ -
