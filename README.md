@@ -3,7 +3,7 @@
 
 # Modern Compilers for PowerPC Mac OS X Tiger & Leopard
 
-**GCC 7, GCC 10, and Perl 5.34 - Prebuilt for PowerPC G4/G5!**
+**GCC 7, GCC 10, and Perl 5.44 - Prebuilt for PowerPC G4/G5!**
 
 Run modern compilers on your vintage Mac. No cross-compiling needed - these are native PowerPC binaries.
 
@@ -14,6 +14,7 @@ Run modern compilers on your vintage Mac. No cross-compiling needed - these are 
 | **GCC** | 7.5.0 | gcc7-7.5.0-tiger-ppc32.tar.gz | gcc7-7.5.0-tiger-ppc.tar.gz |
 | **GCC** | 10.5.0 | - | gcc10-10.5.0-tiger-ppc.tar.gz |
 | **Python** | 3.7.17 | python3.7-tiger-ppc32.tar.gz | - |
+| **Perl** | 5.44.0 | - | perl5/perl-5.44.0-leopard-ppc.tar.gz (complete, relocatable) |
 | **Perl** | 5.34.3 | perl5-5.34-tiger-ppc.tar.gz (libraries only, see below) | - |
 | **OpenSSL 3.5 + Python 3.12** | 3.5.10 / 3.12.16 | build script: [`leopard-tls/`](leopard-tls/) | tested on G5 / Leopard |
 
@@ -56,13 +57,15 @@ sudo mv gcc10-bootstrap gcc-10                             # it was built for /u
 export PATH=/usr/local/gcc-10/bin:$PATH
 ```
 
-### Perl 5.34.3
-`perl5-5.34-tiger-ppc.tar.gz` contains Perl's **libraries only** (`lib/perl5/...`,
-including `libperl.dylib`), not the `perl` program itself, so on its own it does not
-give you a working Perl. Until a complete Perl 5.44 package is published here, build
-Perl 5.44 with [`leopard-tls/build_leopard_tls.sh`](leopard-tls/) (about 15 minutes
-on a G5) or follow [`perl5/README.md`](perl5/README.md) if you already have a 5.34
-interpreter.
+### Perl 5.44.0 (Leopard)
+```bash
+cd /usr/local
+sudo tar xzf /path/to/perl5/perl-5.44.0-leopard-ppc.tar.gz   # relocatable: any folder works
+export PATH=/usr/local/perl-5.44/bin:$PATH
+```
+Complete Perl (`perl`, `cpan`, `perldoc`), full test suite passed on a G5. See
+[`perl5/README.md`](perl5/README.md). The older `perl5-5.34-tiger-ppc.tar.gz` holds
+libraries only (no `perl` program), so use 5.44.0.
 
 ## Verification
 
