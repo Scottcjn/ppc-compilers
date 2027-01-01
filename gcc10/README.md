@@ -18,7 +18,8 @@ curl -LO https://github.com/Scottcjn/ppc-compilers/releases/download/gcc-10.5.0/
 
 # Extract to /usr/local
 cd /usr/local
-sudo tar xzf ~/gcc-10.5.0-leopard-ppc.tar.gz
+sudo tar xzf ~/gcc10-10.5.0-tiger-ppc.tar.gz   # unpacks as gcc10-bootstrap/
+sudo mv gcc10-bootstrap gcc-10
 
 # Add to PATH
 export PATH="/usr/local/gcc-10/bin:$PATH"
